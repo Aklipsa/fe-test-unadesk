@@ -1,0 +1,24 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a class="navbar-logo" routerLink="/home">{{ name }}</a>
+    
+    <button
+      class="navbar-toggle"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-label="Открыть меню"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul class="navbar-menu" [class.open]="isMenuOpen">
+      <li *ngFor="let item of menuItems" class="navbar-item"> 
+        <a [href]="[item.route]" routerLinkActive="active" (click)="closeMenu()">
+          {{ item.label }}
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>

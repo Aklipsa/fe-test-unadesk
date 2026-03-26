@@ -1,0 +1,146 @@
+// Основные стили
+
+.navbar
+  background-color: white
+  box-shadow: 0 2px 10px rgba(80, 127, 255, 0.2)
+  position: fixed
+  top: 0
+  left: 0
+  right: 0
+  z-index: 1000
+  border-bottom: 1px solid #eaeaea
+
+.navbar-container
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding: 0 60px
+  max-width: 1200px
+  margin: 0 auto
+  height: 70px
+
+.navbar-logo
+  margin-left: 20px
+  color: #008cff
+  font-size: 1.8rem
+  font-weight: 600
+  overflow: hidden
+  text-decoration: none
+  text-overflow: ellipsis
+  white-space: nowrap
+  &:hover
+    color: #1bdb21
+    transition: color 0.3s
+
+// Гамбургер-меню
+.navbar-toggle
+  display: none // Скрываем на десктопе
+  flex-direction: column
+  justify-content: space-between
+  width: 30px
+  height: 21px
+  background: none
+  border: none
+  cursor: pointer
+  padding: 0
+  position: relative
+
+  // Стили для линий 
+  span 
+    display: block
+    height: 3px
+    width: 100%
+    background-color: #008cff
+    border-radius: 3px
+    transition: all 0.3s ease
+    margin-top: 4px
+
+    // Анимация при наведении
+    &:hover 
+      color: #1bdb21
+      transition: color 0.3s 
+
+
+// Основное меню
+.navbar-menu
+  display: flex
+  list-style: none
+  margin: 0
+  padding: 0
+
+  .navbar-item
+    margin-left: 30px
+
+    white-space: nowrap
+
+    a
+      color: #21214d
+      text-decoration: none
+      padding: 23px 0
+      display: block
+      font-size: 18px
+      font-weight: 520d
+      transition: color 0.3s, border-bottom 0.3s
+      border-bottom: 2px solid transparent
+
+      &.active
+        color: #0d6efd
+        border-bottom: 2px solid #0d6efd
+
+      &:hover
+        color: #1bdb21
+        border-bottom: 2px solid #1bdb21
+
+// Адаптивность
+@media (max-width: 940px)
+  .navbar-container
+    padding: 0 20px
+    height: 60px
+
+  // Показываем гамбургер
+  .navbar-toggle
+    display: block
+
+  // Скрываем основное меню
+  .navbar-menu
+    display: none
+    position: fixed
+    top: 60px
+    left: 0
+    right: 0
+    background-color: white
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1)
+    padding: 10px 0
+    z-index: 999
+
+    &.open
+      display: flex
+      flex-direction: column
+
+  // Стили для мобильного меню
+  .navbar-item
+    margin: 0
+    text-align: center
+
+    a
+      padding: 15px 0
+      border-bottom: 1px solid #eee
+
+      &.active
+        border-bottom: 2px solid #0d6efd
+
+      &:hover
+        background-color: rgba(80, 255, 123, 0.05)
+
+  // Анимация гамбургера
+  .navbar-toggle span:nth-child(1)
+    &.open
+      transform: rotate(45deg) translate(5px, 5px)
+
+  .navbar-toggle span:nth-child(2)
+    &.open
+      opacity: 0
+
+  .navbar-toggle span:nth-child(3)
+    &.open
+      transform: rotate(-45deg) translate(7px, -8px)
