@@ -4,25 +4,24 @@ import { Component } from '@angular/core';
   selector: 'atg-navbar',
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.sass',
-  standalone: false
+  standalone: false,
 })
 export class NavbarComponent {
   public isMenuOpen = false;
 
   public name = 'FE Test UnaDesk';
-  
-  public menuItems = [
-    {label: 'Главная', route: 'main'},
-    {label: 'Статьи CRUD', route: 'section'},
-    {label: 'О программе', route: 'info'},
-  ]
 
-  toggleMenu(){
+  public menuItems = [
+    { label: 'Главная', route: 'main' },
+    { label: 'Статьи CRUD', route: 'article-list' },
+    { label: 'О программе', route: 'info' },
+  ];
+
+  toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
   }
- 
-  closeMenu(){
+
+  closeMenu() {
     this.isMenuOpen = false;
   }
-
 }

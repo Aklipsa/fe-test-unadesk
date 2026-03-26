@@ -1,0 +1,36 @@
+<div
+  #textContainer
+  class="annotation-text"
+  (mouseup)="onMouseUp()"
+>
+  {{ text }}
+</div>
+
+<!-- Модальное окно для создания аннотации -->
+<div *ngIf="selectedText" class="annotation-modal">
+  <div class="modal-content">
+    <h4>Создать аннотацию</h4>
+    <p><strong>Выделенный текст:</strong> {{ selectedText }}</p>
+    <textarea
+      [(ngModel)]="comment"
+      placeholder="Введите комментарий к выделению..."
+      rows="3"
+    ></textarea>
+    <div class="color-options">
+      <button
+        *ngFor="let color of colors"
+        [style.backgroundColor]="color"
+        (click)="selectedColor = color"
+        [class.selected]="selectedColor === color"
+      ></button>
+    </div>
+    <div class="button-group">
+      <button class="btn btn-primary" (click)="createAnnotation()">
+        Сохранить аннотацию
+      </button>
+      <button class="btn btn-secondary" (click)="clearSelection()">
+        Отмена
+      </button>
+    </div>
+  </div>
+</div>

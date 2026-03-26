@@ -1,0 +1,84 @@
+.articles-container
+    display: flex
+    height: 100vh
+
+.sidebar
+    width: 300px
+    border-right: 1px solid #ddd
+    padding: 20px
+    background: #f8f9fa
+
+h3
+    margin-top: 0
+
+.btn
+    width: 100%
+    margin-bottom: 15px
+
+.articles-list
+    list-style: none
+    padding: 0
+
+li
+    padding: 10px
+    border-bottom: 1px solid #eee
+    cursor: pointer
+    display: flex
+    justify-content: space-between
+    align-items: center
+
+    &.active
+        background: #e9ecef
+        font-weight: bold
+
+    .article-title
+        flex: 1
+        white-space: nowrap
+        overflow: hidden
+        text-overflow: ellipsis
+
+    .article-actions
+        display: none
+
+    &:hover .article-actions
+        display: flex
+
+.main-content
+    flex: 1
+    padding: 20px
+    overflow-y: auto
+
+.article-view
+    max-width: 800px
+
+h2
+    margin-top: 0
+
+.article-meta
+    color: #6c757d
+    font-size: 0.9em
+    margin-bottom: 20px
+
+.annotations-list
+    margin-top: 30px
+
+h4
+    margin-top: 0
+
+.annotation-item
+    padding: 10px
+    margin-bottom: 10px
+    border-radius: 4px
+    color: black
+
+p
+    margin: 5px 0
+
+small
+    color: #6c757d
+
+.empty-state
+    text-align: center
+    color: #6c757d
+    font-style: italic
+    padding: 40px

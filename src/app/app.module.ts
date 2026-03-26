@@ -2,8 +2,8 @@ import { BrowserModule } from "@angular/platform-browser";
 import { NgModule } from "@angular/core";
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
-import { NavbarComponent } from "./core/navbar/navbar.component";
-import { RouterModule } from "@angular/router";
+import { NavbarComponent } from "./shared/components/navbar/navbar.component";
+import { ArticlesModule } from "./features/articles/articles.module";
 
 @NgModule({
   declarations: [
@@ -13,8 +13,8 @@ import { RouterModule } from "@angular/router";
   imports: [
     BrowserModule,
     AppRoutingModule,
-
     // Feature
+    ArticlesModule
   ],
   providers: [],
   bootstrap: [AppComponent],
