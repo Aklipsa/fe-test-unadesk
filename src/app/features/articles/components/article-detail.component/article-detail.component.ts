@@ -117,15 +117,20 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
 
   onAnnotationAdded(annotationData: { text: string; color: string }): void {
     if (this.article && this.selectedRange) {
-      this.articleService.addAnnotation(this.selectedRange.articleId, {
-        text: annotationData.text,
-        color: annotationData.color,
-        startOffset: this.selectedRange.start,
-        endOffset: this.selectedRange.end,
-      });
-      // Перерисовываем после добавления аннотации
-      setTimeout(() => this.renderAnnotations(), 0);
-      this.selectedRange = null;
+      const { start, end } = this.selectedRange;
+      if (start >= 0 && end <= this.article.content.length && start < end) {
+        this.articleService.addAnnotation(this.selectedRange.articleId, {
+          text: annotationData.text,
+          color: annotationData.color,
+          startOffset: start,
+          endOffset: end,
+        });
+        // Перерисовываем после добавления аннотации
+        setTimeout(() => this.renderAnnotations(), 0);
+        this.selectedRange = null;
+      } else {
+        console.warn('Некорректные индексы аннотации:', start, end);
+      }
     }
   }
 

@@ -17,6 +17,7 @@
   <app-annotation-toolbar
     *ngIf="selectedRange"
     [articleId]="article.id"
+    [selectedText]="selectedRange.text"
     (annotationAdded)="onAnnotationAdded($event)"
   ></app-annotation-toolbar>
 

@@ -48,11 +48,11 @@ export class ArticleEditComponent implements OnInit {
       } else {
         this.articleService.createArticle(title, content);
       }
-      this.router.navigate(['/articles', this.articleId]);
+      this.router.navigate(['/articles']);
     }
   }
 
   onCancel(): void {
-    this.router.navigate(['/articles', this.articleId]);
+    this.router.navigate(['/articles']);
   }
 }

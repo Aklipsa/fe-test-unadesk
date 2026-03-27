@@ -3,7 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { StorageService } from '../../../core/services/storage.service';
 import { Article } from '../models/article.model';
 import { Annotation } from '../models/annotation.model';
-import { generateSecureUUID } from '../../../shared/utils/helper.utils';
+import { generateRandomColor, generateSecureUUID } from '../../../shared/utils/helper.utils';
 
 @Injectable({
   providedIn: 'root',
@@ -27,6 +27,7 @@ export class ArticleService {
         {
           id: generateSecureUUID(),
           title: 'Первая новость',
+          color: generateRandomColor(),
           content: 'Это содержание первой новости с возможностью аннотирования.',
           createdAt: new Date(),
           updatedAt: new Date(),
@@ -55,6 +56,7 @@ export class ArticleService {
     const newArticle: Article = {
       id: generateSecureUUID(),
       title,
+      color: generateRandomColor(),
       content,
       createdAt: new Date(),
       updatedAt: new Date(),

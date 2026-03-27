@@ -1,7 +1,7 @@
 .article-edit
     max-width: 800px
     margin: 0 auto
-    padding: 20px
+    padding: 70px
 
 .edit-form
     display: flex
@@ -55,7 +55,9 @@ label
         color: white
 
         &:hover:not(:disabled)
-            background-color: #0056b3
+            background-color: #1bdb21
+            transition: color 0.3s
+            box-shadow: 0px 5px 10px 0px rgba(80, 255, 123, 0.15)
 
         &:disabled
             background-color: #6c757d
@@ -63,8 +65,9 @@ label
 
     &-outline
         background-color: transparent
-        border: 1px solid #6c757d
-        color: #6c757d
+        border: 1px solid #007bff
+        color: #007bff
 
         &:hover
-            background-color: #f8f9fa
+            transition: color 0.3s
+            box-shadow: 0px 5px 10px 0px rgba(80, 255, 123, 0.15)

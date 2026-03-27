@@ -17,3 +17,21 @@ export function generateSecureUUID(): string {
     hex.slice(20, 32)
   ].join('-');
 }
+
+export function generateRandomColor() {
+  const colors = ['blue', 'green'];
+  const selectedColor = colors[Math.floor(Math.random() * colors.length)];
+
+  switch (selectedColor) {
+    case 'blue':
+      return `rgb(${Math.floor(Math.random() * 50)}, ${Math.floor(
+        Math.random() * 50
+      )}, ${100 + Math.random() * 155})`;
+    case 'green':
+      return `rgb(${Math.floor(Math.random() * 50)}, ${
+        100 + Math.random() * 155
+      }, ${Math.floor(Math.random() * 50)})`;
+    default:
+      return 'rgb(0, 0, 0)';
+  }
+}

@@ -20,7 +20,7 @@
       rows="2"
     ></textarea>
 
-    <button class="btn btn-primary" (click)="onAddAnnotation()" [disabled]="!annotationText.trim()">
+    <button (click)="onAddAnnotation()" [disabled]="!annotationText.trim()">
       Добавить аннотацию
     </button>
   </div>
