@@ -72,7 +72,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
     const originalText = this.article.content;
     let resultHtml = originalText;
 
-    // Сортируем аннотации от конца к началу — чтобы индексы не сбивались при вставке HTML
+    // Сортируем от конца к началу, чтобы избежать смещения индексов
     const sortedAnnotations = [...this.article.annotations].sort(
       (a, b) => b.startOffset - a.startOffset,
     );
@@ -87,7 +87,6 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
       >`;
         const endTag = '</span>';
 
-        // Вставляем теги вокруг выделенного фрагмента
         resultHtml =
           resultHtml.substring(0, annotation.endOffset) +
           endTag +
@@ -99,7 +98,6 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
       }
     });
 
-    // Устанавливаем итоговый HTML в контейнер
     container.innerHTML = resultHtml;
   }
 
@@ -107,29 +105,39 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
     return (
       annotation.startOffset >= 0 &&
       annotation.endOffset <= articleContent.length &&
-      annotation.startOffset < annotation.endOffset
+      annotation.startOffset < annotation.endOffset &&
+      annotation.text.length > 0
     );
   }
 
-  onTextSelected(range: { start: number; end: number; text: string; articleId: string }): void {
-    this.selectedRange = range;
+  onTextSelected(rangeData: { start: number; end: number; text: string; articleId: string }): void {
+    this.selectedRange = {
+      start: rangeData.start,
+      end: rangeData.end,
+      text: rangeData.text,
+      articleId: rangeData.articleId,
+    };
   }
 
   onAnnotationAdded(annotationData: { text: string; color: string }): void {
     if (this.article && this.selectedRange) {
-      const { start, end } = this.selectedRange;
-      if (start >= 0 && end <= this.article.content.length && start < end) {
+      const { start, end, text } = this.selectedRange;
+      if (
+        this.isValidAnnotation(
+          { startOffset: start, endOffset: end, text, color: annotationData.color } as Annotation,
+          this.article.content,
+        )
+      ) {
         this.articleService.addAnnotation(this.selectedRange.articleId, {
           text: annotationData.text,
           color: annotationData.color,
           startOffset: start,
           endOffset: end,
         });
-        // Перерисовываем после добавления аннотации
         setTimeout(() => this.renderAnnotations(), 0);
         this.selectedRange = null;
       } else {
-        console.warn('Некорректные индексы аннотации:', start, end);
+        console.warn('Некорректные индексы или пустой текст аннотации:', start, end, text);
       }
     }
   }
