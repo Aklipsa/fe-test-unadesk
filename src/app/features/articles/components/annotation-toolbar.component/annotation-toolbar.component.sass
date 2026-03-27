@@ -1,5 +1,5 @@
 .annotation-toolbar
-    position: fixed
+    position: relative
     bottom: 20px
     left: 50%
     transform: translateX(-50%)
@@ -31,19 +31,19 @@
     width: 30px
     height: 30px
     border: 2px solid transparent
-    border-radius: 50%
+    border-radius: 30%
     cursor: pointer
     transition: transform 0.2s
 
-&.selected
-    border-color: #333
-    transform: scale(1.1)
+    &.selected
+        border-color: #0011ff
+        transform: scale(1.1)
 
-    &:hover
-        transform: scale(1.05)
+        &:hover
+            transform: scale(1.05)
 
 .annotation-input
-    width: 100%
+    width: 85%
     padding: 10px
     border: 1px solid #ddd
     border-radius: 4px

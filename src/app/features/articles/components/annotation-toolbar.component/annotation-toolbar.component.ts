@@ -7,6 +7,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
   styleUrls: ['./annotation-toolbar.component.sass'],
 })
 export class AnnotationToolbarComponent {
+  @Input() articleId: string = ''; // Обязательно объявите @Input
   @Input() selectedText: string = '';
   @Output() annotationAdded = new EventEmitter<{ color: string; text: string }>();
   colors = [

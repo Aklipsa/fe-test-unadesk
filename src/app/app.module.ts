@@ -6,6 +6,7 @@ import { NavbarComponent } from "./shared/components/navbar/navbar.component";
 import { ArticlesModule } from "./features/articles/articles.module";
 import { ArticlesRoutingModule } from "./features/articles/articles-routing.module";
 
+
 @NgModule({
   declarations: [
     AppComponent,

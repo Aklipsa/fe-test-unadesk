@@ -2,14 +2,14 @@ import { Directive, ElementRef, HostListener, Output, EventEmitter, Input } from
 
 @Directive({
   selector: '[appHighlight]',
-  standalone: false
+  standalone: false,
 })
 export class HighlightDirective {
   @Input() articleId: string = '';
   @Output() textSelected = new EventEmitter<{
-    text: string;
     start: number;
     end: number;
+    text: string;
     articleId: string;
   }>();
 
@@ -18,25 +18,21 @@ export class HighlightDirective {
   @HostListener('mouseup')
   onMouseUp(): void {
     const selection = window.getSelection();
-
     if (selection && selection.toString().trim()) {
-      const range = selection.getRangeAt(0);
+      const selectedText = selection.toString();
       const container = this.el.nativeElement;
+      const originalText = container.textContent || '';
 
-      // Находим позицию выделения относительно начала текста
-      const preSelectionRange = range.cloneRange();
-      preSelectionRange.selectNodeContents(container);
-      preSelectionRange.setEnd(range.startContainer, range.startOffset);
-
-      const start = preSelectionRange.toString().length;
-      const end = start + selection.toString().length;
-
-      this.textSelected.emit({
-        text: selection.toString(),
-        start,
-        end,
-        articleId: this.articleId,
-      });
+      // Находим позицию выделенного текста в исходном тексте
+      const startIndex = originalText.indexOf(selectedText);
+      if (startIndex !== -1) {
+        this.textSelected.emit({
+          start: startIndex,
+          end: startIndex + selectedText.length,
+          text: selectedText,
+          articleId: this.articleId,
+        });
+      }
 
       selection.removeAllRanges();
     }

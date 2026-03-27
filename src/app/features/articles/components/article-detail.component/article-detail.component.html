@@ -1,43 +1,29 @@
 <div *ngIf="article" class="article-detail">
   <h1>{{ article.title }}</h1>
-  <p class="article-meta">
-    Создано: {{ article.createdAt | date: 'dd.MM.yyyy HH:mm' }} | Обновлено:
-    {{ article.updatedAt | date: 'dd.MM.yyyy HH:mm' }}
+  <p class="meta">
+    Создано: {{ article.createdAt | date }} | Обновлено: {{ article.updatedAt | date }}
   </p>
 
   <div
+    #contentContainer
     class="article-content"
     appHighlight
     [articleId]="article.id"
     (textSelected)="onTextSelected($event)"
   >
-    <ng-container *ngFor="let annotation of article.annotations">
-      <span
-        class="highlighted-text"
-        [style.background-color]="annotation.color"
-        [attr.data-annotation-id]="annotation.id"
-        [attr.aria-label]="annotation.text"
-        (mouseenter)="showTooltip(annotation.text, $event)"
-        (mouseleave)="hideTooltip()"
-      >
-        {{ article.content.substring(annotation.startOffset, annotation.endOffset) }}
-      </span>
-    </ng-container>
     {{ article.content }}
   </div>
 
   <app-annotation-toolbar
-    *ngIf="selectedText"
-    [selectedText]="selectedText"
-    (annotationAdded)="onAnnotationAdded($event.color, $event.text)"
+    *ngIf="selectedRange"
+    [articleId]="article.id"
+    (annotationAdded)="onAnnotationAdded($event)"
   ></app-annotation-toolbar>
 
-  <div class="article-actions">
-    <button class="btn btn-secondary" (click)="onEdit()">Редактировать</button>
-    <button class="btn btn-outline" (click)="onBack()">Назад</button>
+  <div class="actions">
+    <button (click)="editArticle()" class="edit-btn">Редактировать</button>
+    <button (click)="goBack()" class="back-btn">Назад</button>
   </div>
 </div>
 
-<div *ngIf="!article" class="error-message">Статья не найдена</div>
-
-<app-tooltip #tooltip [text]="tooltipText" [position]="'top'"></app-tooltip>
+<div *ngIf="!article" class="error">Статья не найдена</div>

@@ -1,21 +1,27 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostBinding } from '@angular/core';
 
 @Component({
   selector: 'app-tooltip',
   standalone: false,
-  templateUrl: './tooltip.component.html',
+  template: `
+    <div class="tooltip__content" [style.background-color]="color">
+      {{ text }}
+    </div>
+  `,
   styleUrls: ['./tooltip.component.sass'],
 })
 export class TooltipComponent {
   @Input() text: string = '';
-  @Input() position: 'top' | 'bottom' | 'left' | 'right' = 'top';
-  visible: boolean = false;
+  @Input() color: string = '#ffff00';
+  @Output() close = new EventEmitter<void>();
+
+  @HostBinding('class.tooltip--visible') isVisible = false;
 
   show(): void {
-    this.visible = true;
+    this.isVisible = true;
   }
 
   hide(): void {
-    this.visible = false;
+    this.isVisible = false;
   }
 }
