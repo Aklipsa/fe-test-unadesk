@@ -1,1 +1,27 @@
-<p>annotation-toolbar.component works!</p>
+<div class="annotation-toolbar">
+  <div class="toolbar-content">
+    <span class="selected-text">{{ selectedText }}</span>
+
+    <div class="color-palette">
+      <button
+        *ngFor="let color of colors"
+        class="color-btn"
+        [style.background-color]="color.value"
+        [class.selected]="color.value === selectedColor"
+        (click)="onColorSelect(color.value)"
+        [attr.aria-label]="'Выбрать цвет ' + color.label"
+      ></button>
+    </div>
+
+    <textarea
+      class="annotation-input"
+      [(ngModel)]="annotationText"
+      placeholder="Введите примечание для выделенного текста..."
+      rows="2"
+    ></textarea>
+
+    <button class="btn btn-primary" (click)="onAddAnnotation()" [disabled]="!annotationText.trim()">
+      Добавить аннотацию
+    </button>
+  </div>
+</div>

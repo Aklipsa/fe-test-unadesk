@@ -1,9 +1,16 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { ArticleListComponent } from './features/articles/components/article-list/article-list.component';
+import { ArticlesListComponent } from './features/articles/components/articles-list.component/articles-list.component';
+import { ArticleEditComponent } from './features/articles/components/article-edit.component/article-edit.component';
+import { ArticleDetailComponent } from './features/articles/components/article-detail.component/article-detail.component';
 
 const routes: Routes = [
-  { path: 'article-list', component: ArticleListComponent },
+  { path: '', redirectTo: '/articles', pathMatch: 'full' },
+  { path: 'articles', component: ArticlesListComponent },
+  { path: 'articles/new', component: ArticleEditComponent },
+  { path: 'articles/:id', component: ArticleDetailComponent },
+  { path: 'articles/:id/edit', component: ArticleEditComponent },
+  { path: '**', redirectTo: '/articles' }
 ];
 
 @NgModule({

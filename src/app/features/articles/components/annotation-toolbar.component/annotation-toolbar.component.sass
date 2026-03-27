@@ -1,0 +1,77 @@
+.annotation-toolbar
+    position: fixed
+    bottom: 20px
+    left: 50%
+    transform: translateX(-50%)
+    background: white
+    border: 1px solid #ddd
+    border-radius: 8px
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)
+    z-index: 1000
+    max-width: 90%
+
+.toolbar-content
+    padding: 15px
+
+.selected-text
+    display: block
+    font-weight: bold
+    margin-bottom: 10px
+    padding: 5px 10px
+    background: #f8f9fa
+    border-radius: 4px
+
+.color-palette
+    display: flex
+    gap: 8px
+    margin-bottom: 15px
+    justify-content: center
+
+.color-btn
+    width: 30px
+    height: 30px
+    border: 2px solid transparent
+    border-radius: 50%
+    cursor: pointer
+    transition: transform 0.2s
+
+&.selected
+    border-color: #333
+    transform: scale(1.1)
+
+    &:hover
+        transform: scale(1.05)
+
+.annotation-input
+    width: 100%
+    padding: 10px
+    border: 1px solid #ddd
+    border-radius: 4px
+    resize: vertical
+    margin-bottom: 15px
+    font-family: inherit
+    font-size: 14px
+
+    &:focus
+        outline: none
+        border-color: #007bff
+
+.btn
+    display: inline-block
+    padding: 8px 16px
+    border: none
+    border-radius: 4px
+    cursor: pointer
+    text-decoration: none
+    font-size: 14px
+
+    &-primary
+        background-color: #28a745
+        color: white
+
+    &:hover:not(:disabled)
+        background-color: #218837
+
+    &:disabled
+        background-color: #6c757d
+        cursor: not-allowed

@@ -1,1 +1,10 @@
-<p>tooltip.component works!</p>
+<div
+  class="tooltip"
+  [class.tooltip-visible]="visible"
+  [class.tooltip-top]="position === 'top'"
+  [class.tooltip-bottom]="position === 'bottom'"
+  [class.tooltip-left]="position === 'left'"
+  [class.tooltip-right]="position === 'right'"
+>
+  {{ text }}
+</div>

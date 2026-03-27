@@ -4,6 +4,7 @@ import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { NavbarComponent } from "./shared/components/navbar/navbar.component";
 import { ArticlesModule } from "./features/articles/articles.module";
+import { ArticlesRoutingModule } from "./features/articles/articles-routing.module";
 
 @NgModule({
   declarations: [
@@ -14,7 +15,8 @@ import { ArticlesModule } from "./features/articles/articles.module";
     BrowserModule,
     AppRoutingModule,
     // Feature
-    ArticlesModule
+    ArticlesModule,
+    ArticlesRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent],

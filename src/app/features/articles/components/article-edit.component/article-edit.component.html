@@ -1,1 +1,45 @@
-<p>article-edit.component works!</p>
+<div class="article-edit">
+  <h1>{{ isEditing ? 'Редактирование статьи' : 'Создание новой статьи' }}</h1>
+
+  <form [formGroup]="articleForm" (ngSubmit)="onSubmit()" class="edit-form">
+    <div class="form-group">
+      <label for="title">Заголовок:</label>
+      <input
+        id="title"
+        formControlName="title"
+        class="form-control"
+        [class.invalid]="articleForm.get('title')?.invalid && articleForm.get('title')?.touched"
+      />
+      <div
+        *ngIf="articleForm.get('title')?.invalid && articleForm.get('title')?.touched"
+        class="error-message"
+      >
+        Заголовок обязателен и должен содержать минимум 3 символа
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="content">Текст статьи:</label>
+      <textarea
+        id="content"
+        formControlName="content"
+        class="form-control"
+        rows="10"
+        [class.invalid]="articleForm.get('content')?.invalid && articleForm.get('content')?.touched"
+      ></textarea>
+      <div
+        *ngIf="articleForm.get('content')?.invalid && articleForm.get('content')?.touched"
+        class="error-message"
+      >
+        Текст статьи обязателен и должен содержать минимум 10 символов
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="articleForm.invalid">
+        Сохранить
+      </button>
+      <button type="button" class="btn btn-outline" (click)="onCancel()">Отмена</button>
+    </div>
+  </form>
+</div>
