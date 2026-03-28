@@ -23,9 +23,6 @@ export class HighlightDirective {
     const range = selection.getRangeAt(0);
     const container = this.el.nativeElement;
 
-    // Получаем исходный текст статьи
-    const originalText = container.textContent || '';
-
     // Рассчитываем позицию начала выделения
     const startContainer = range.startContainer;
     const startOffset = range.startOffset;
@@ -35,7 +32,7 @@ export class HighlightDirective {
       startPos = startOffset;
     } else {
       // Если выделение в дочернем узле (например, в <span>), пересчитываем
-      startPos = this.calculatePositionInOriginalText(startContainer, startOffset, originalText);
+      startPos = this.calculatePositionInOriginalText(startContainer, startOffset);
     }
 
     // Аналогично для конца выделения
@@ -43,7 +40,7 @@ export class HighlightDirective {
     const endOffset = range.endOffset;
     let endPos = startPos + range.toString().length;
     if (endContainer !== startContainer) {
-      endPos = this.calculatePositionInOriginalText(endContainer, endOffset, originalText);
+      endPos = this.calculatePositionInOriginalText(endContainer, endOffset);
     }
 
     this.textSelected.emit({
@@ -58,8 +55,7 @@ export class HighlightDirective {
 
   private calculatePositionInOriginalText(
     node: Node,
-    offset: number,
-    originalText: string,
+    offset: number
   ): number {
     let pos = 0;
     let currentNode: Node | null = this.el.nativeElement.firstChild;

@@ -25,7 +25,7 @@ describe('AnnotationToolbarComponent', () => {
     const spy = spyOn(component.annotationAdded, 'emit');
     component.annotationText = 'Тестовая аннотация';
     component.selectedColor = '#FFCCCC';
-    component.addAnnotation();
+    component.onAddAnnotation();
 
     expect(spy).toHaveBeenCalledWith({
       text: 'Тестовая аннотация',
@@ -35,7 +35,7 @@ describe('AnnotationToolbarComponent', () => {
   });
 
   it('should select color correctly', () => {
-    component.selectColor('#CCFFCC');
+    component.onColorSelect('#CCFFCC');
     expect(component.selectedColor).toBe('#CCFFCC');
   });
 });

@@ -50,8 +50,10 @@ body
             box-shadow: 0px 5px 10px 0px rgba(80, 255, 123, 0.25)
 
         &:disabled
-            background-color: #6c757d
+            border-color: #6c757d
+            color: #6c757d
             cursor: not-allowed
+            box-shadow: none
 
     &-outline
         background-color: transparent
@@ -89,3 +91,37 @@ input, select, textarea
         background-color: $gray-light
         color: $gray-medium
         cursor: not-allowed
+
+.custom-tooltip
+    position: absolute
+    background: rgba(0, 0, 0, 0.85)
+    color: white
+    padding: 8px 12px
+    border-radius: 4px
+    font-size: 12px
+    white-space: nowrap
+    z-index: 9999
+    pointer-events: none
+    opacity: 0
+    transform: translateY(10px)
+    transition: opacity 0.3s ease, transform 0.3s ease
+    max-width: 300px
+    overflow: hidden
+    text-overflow: ellipsis
+
+.custom-tooltip.visible
+    opacity: 1
+    transform: translateY(0)
+
+// Позиционирование
+.tooltip-top
+    transform-origin: top center
+
+.tooltip-bottom
+    transform-origin: bottom center
+
+.tooltip-left
+    transform-origin: center right
+
+.tooltip-right
+    transform-origin: center left

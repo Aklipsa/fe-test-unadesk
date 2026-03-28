@@ -17,22 +17,49 @@
     font-size: 18px
     position: relative
 
-.highlighted-text
-    padding: 2px 0
-    border-radius: 2px
+// Стили для аннотированного текста
+.highlighted-annotation
+    cursor: pointer
     position: relative
 
-    &:hover::after
-        content: attr(data-annotation-id)
+    // Создаём псевдоэлемент для подсказки
+    &::after
+        content: attr(data-annotation-text)
         position: absolute
         bottom: 100%
-        left: 0
+        left: 50%
+        transform: translateX(-50%)
         background: #333
         color: white
-        padding: 5px 10px
+        padding: 8px 12px
         border-radius: 4px
+        font-size: 12px
         white-space: nowrap
+        opacity: 0
+        pointer-events: none
+        transition: opacity 0.3s ease
+        z-index: 1000
 
+    // Показываем подсказку при наведении
+    &:hover::after
+        opacity: 1
+
+    // Стрелочка-треугольник
+    &::before
+        content: ''
+        position: absolute
+        bottom: 100%
+        left: 50%
+        transform: translateX(-50%)
+        border: 6px solid transparent
+        border-top-color: #333
+        opacity: 0
+        transition: opacity 0.3s ease
+        z-index: 1000
+
+    &:hover::before
+        opacity: 1
+  
 .article-actions
     margin-top: 30px
     display: flex

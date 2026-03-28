@@ -18,7 +18,7 @@ import { ArticleService } from './services/article.service';
     ArticleEditComponent,
     AnnotationToolbarComponent,
     TooltipComponent,
-    HighlightDirective,
+    HighlightDirective
   ],
   imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterModule],
   providers: [StorageService, ArticleService],

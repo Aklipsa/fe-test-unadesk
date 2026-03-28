@@ -15,7 +15,7 @@
   </div>
 
   <app-annotation-toolbar
-    *ngIf="selectedRange"
+    *ngIf="selectedRange && selectedRange.text.length > 0"
     [articleId]="article.id"
     [selectedText]="selectedRange.text"
     (annotationAdded)="onAnnotationAdded($event)"
@@ -23,7 +23,7 @@
 
   <div class="actions">
     <button (click)="editArticle()" class="btn btn-primary">Редактировать</button>
-    <button (click)="goBack()" class="btn btn-outline">Назад</button>
+    <button (click)="goBack()" class="btn btn-ou">Назад</button>
   </div>
 </div>
 

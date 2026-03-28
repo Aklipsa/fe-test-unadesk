@@ -1,41 +1,15 @@
-import { Component, OnInit, ElementRef, ViewChild, AfterViewChecked } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, AfterViewChecked, ViewEncapsulation } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Article } from '../../models/article.model';
 import { ArticleService } from '../../services/article.service';
 import { Annotation } from '../../models/annotation.model';
-
-export function getDomPositionFromTextPosition(
-  container: HTMLElement,
-  textPosition: number,
-  originalText: string,
-): number {
-  let currentTextLength = 0;
-
-  function traverse(node: Node): number | null {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const textLength = node.textContent?.length || 0;
-      if (currentTextLength + textLength >= textPosition) {
-        return textPosition - currentTextLength;
-      }
-      currentTextLength += textLength;
-    } else if (node.hasChildNodes()) {
-      for (let i = 0; i < node.childNodes.length; i++) {
-        const result = traverse(node.childNodes[i]);
-        if (result !== null) return result;
-      }
-    }
-    return null;
-  }
-
-  const result = traverse(container);
-  return result !== null ? result : originalText.length;
-}
 
 @Component({
   selector: 'app-article-detail',
   templateUrl: './article-detail.component.html',
   styleUrls: ['./article-detail.component.sass'],
   standalone: false,
+  encapsulation: ViewEncapsulation.None // отключаем инкапсуляцию
 })
 export class ArticleDetailComponent implements OnInit, AfterViewChecked {
   @ViewChild('contentContainer', { static: false }) contentContainer!: ElementRef<HTMLElement>;
@@ -59,7 +33,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
   }
 
   ngAfterViewChecked(): void {
-    // Перерисовываем аннотации после любых изменений DOM
+     // Перерисовываем аннотации после любых изменений DOM
     if (this.article && this.contentContainer) {
       this.renderAnnotations();
     }
@@ -71,7 +45,6 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
     const container = this.contentContainer.nativeElement;
     const originalText = this.article.content;
     let resultHtml = originalText;
-
     // Сортируем от конца к началу, чтобы избежать смещения индексов
     const sortedAnnotations = [...this.article.annotations].sort(
       (a, b) => b.startOffset - a.startOffset,
@@ -80,11 +53,11 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
     sortedAnnotations.forEach((annotation) => {
       if (this.isValidAnnotation(annotation, originalText)) {
         const startTag = `<span
-        class="highlighted-annotation"
-        data-annotation-id="${annotation.id}"
-        style="background-color: ${annotation.color};"
-        title="${annotation.text}"
-      >`;
+          class="highlighted-annotation"
+          data-annotation-id="${annotation.id}"
+          data-annotation-text="${annotation.text}"
+          style="background-color: ${annotation.color}; position: relative;"
+        >`;
         const endTag = '</span>';
 
         resultHtml =
@@ -121,6 +94,8 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
 
   onAnnotationAdded(annotationData: { text: string; color: string }): void {
     if (this.article && this.selectedRange) {
+      console.log('this.selectedRange', this.selectedRange);
+
       const { start, end, text } = this.selectedRange;
       if (
         this.isValidAnnotation(

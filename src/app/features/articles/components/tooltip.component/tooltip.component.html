@@ -1,3 +1,8 @@
-<div class="tooltip__content" [style.background-color]="color">
+<div
+  class="annotation-tooltip"
+  [class.visible]="isVisible"
+  [style.left.px]="position.left"
+  [style.top.px]="position.top"
+>
   {{ text }}
 </div>

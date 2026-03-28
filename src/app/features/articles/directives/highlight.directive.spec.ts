@@ -50,7 +50,7 @@ describe('HighlightDirective', () => {
       start: 5,
       end: 15,
       text: ' тестовый т',
-      articleId: undefined // articleId не установлен в тесте
+      articleId: "123e4567-e89b-12d3-a456-426614174000"
     });
   });
 });

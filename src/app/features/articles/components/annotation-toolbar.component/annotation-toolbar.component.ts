@@ -1,4 +1,5 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, SecurityContext } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-annotation-toolbar',
@@ -28,15 +29,31 @@ export class AnnotationToolbarComponent {
   selectedColor: string = '#ffffcc';
   annotationText: string = '';
 
+  constructor(private sanitizer: DomSanitizer) {}
+
   onColorSelect(color: string): void {
     this.selectedColor = color;
   }
 
-  onAddAnnotation(): void {
-    if (this.annotationText.trim()) {
+  private sanitizeInput(input: string): string {
+    if (!input) return '';
+
+    // Удаляем HTML‑теги
+    const noHtml = input.replace(/<[^>]*>/g, '');
+
+    // Очищаем через Angular DomSanitizer
+    const sanitized = this.sanitizer.sanitize(SecurityContext.HTML, noHtml);
+
+    return sanitized || '';
+  }
+
+  onAddAnnotation(): void {   
+    const cleanText = this.sanitizeInput(this.annotationText);
+
+    if (cleanText.trim()) {
       this.annotationAdded.emit({
         color: this.selectedColor,
-        text: this.annotationText,
+        text: cleanText,
       });
       this.annotationText = '';
     }

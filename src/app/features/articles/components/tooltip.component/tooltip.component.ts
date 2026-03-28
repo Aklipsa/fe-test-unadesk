@@ -1,27 +1,24 @@
-import { Component, Input, Output, EventEmitter, HostBinding } from '@angular/core';
+import { Component, Input, HostListener, ElementRef } from '@angular/core';
 
 @Component({
-  selector: 'app-tooltip',
+  selector: 'app-annotation-tooltip',
+  templateUrl: 'tooltip.component.html',
+  styleUrl: 'tooltip.component.sass',
+
   standalone: false,
-  template: `
-    <div class="tooltip__content" [style.background-color]="color">
-      {{ text }}
-    </div>
-  `,
-  styleUrls: ['./tooltip.component.sass'],
 })
 export class TooltipComponent {
   @Input() text: string = '';
-  @Input() color: string = '#ffff00';
-  @Output() close = new EventEmitter<void>();
+  @Input() isVisible: boolean = false;
+  @Input() position: { left: number; top: number } = { left: 0, top: 0 };
 
-  @HostBinding('class.tooltip--visible') isVisible = false;
-
-  show(): void {
+  @HostListener('mouseenter')
+  onMouseEnter(): void {
     this.isVisible = true;
   }
 
-  hide(): void {
+  @HostListener('mouseleave')
+  onMouseLeave(): void {
     this.isVisible = false;
   }
 }
