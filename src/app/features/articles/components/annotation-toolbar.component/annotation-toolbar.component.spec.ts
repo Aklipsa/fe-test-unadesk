@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { AnnotationToolbarComponent } from './annotation-toolbar.component';
+import { FormsModule } from '@angular/forms';
 
 describe('AnnotationToolbarComponent', () => {
   let component: AnnotationToolbarComponent;
@@ -8,15 +8,34 @@ describe('AnnotationToolbarComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AnnotationToolbarComponent],
+      declarations: [AnnotationToolbarComponent],
+      imports: [FormsModule]
     }).compileComponents();
 
     fixture = TestBed.createComponent(AnnotationToolbarComponent);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should emit annotationAdded event with correct data', () => {
+    const spy = spyOn(component.annotationAdded, 'emit');
+    component.annotationText = 'Тестовая аннотация';
+    component.selectedColor = '#FFCCCC';
+    component.addAnnotation();
+
+    expect(spy).toHaveBeenCalledWith({
+      text: 'Тестовая аннотация',
+      color: '#FFCCCC'
+    });
+    expect(component.annotationText).toBe('');
+  });
+
+  it('should select color correctly', () => {
+    component.selectColor('#CCFFCC');
+    expect(component.selectedColor).toBe('#CCFFCC');
   });
 });

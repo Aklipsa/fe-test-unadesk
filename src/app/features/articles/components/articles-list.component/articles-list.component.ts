@@ -18,10 +18,29 @@ export class ArticlesListComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.articleService.getArticles().subscribe((articles) => {
-      this.articles = articles.sort(
-        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-      );
+    this.loadArticles();
+  }
+
+  loadArticles(): void {
+    this.articleService.getArticles().subscribe({
+      next: (articles) => {
+        this.articles = articles;
+      },
+      error: (error) => {
+        console.error('Ошибка загрузки статей:', error);
+      },
+    });
+  }
+
+  onDeleteArticle(id: string): void {
+    this.articleService.deleteArticle(id).subscribe({
+      next: () => {
+        // Перезагружаем список статей после удаления
+        this.loadArticles();
+      },
+      error: (error) => {
+        console.error('Ошибка удаления статьи:', error);
+      },
     });
   }
 

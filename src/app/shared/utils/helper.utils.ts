@@ -18,18 +18,23 @@ export function generateSecureUUID(): string {
   ].join('-');
 }
 
+
 export function generateRandomColor() {
   const colors = ['blue', 'green'];
   const selectedColor = colors[Math.floor(Math.random() * colors.length)];
+
+  // Диапазоны для средних оттенков: 100–200 (из 0–255)
+  const minValue = 100;
+  const maxValue = 200;
 
   switch (selectedColor) {
     case 'blue':
       return `rgb(${Math.floor(Math.random() * 50)}, ${Math.floor(
         Math.random() * 50
-      )}, ${100 + Math.random() * 155})`;
+      )}, ${Math.floor(Math.random() * (maxValue - minValue) + minValue)})`;
     case 'green':
       return `rgb(${Math.floor(Math.random() * 50)}, ${
-        100 + Math.random() * 155
+        Math.floor(Math.random() * (maxValue - minValue) + minValue)
       }, ${Math.floor(Math.random() * 50)})`;
     default:
       return 'rgb(0, 0, 0)';

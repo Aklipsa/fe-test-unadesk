@@ -15,7 +15,14 @@ export class AnnotationToolbarComponent {
     { value: '#ccffcc', label: 'Зелёный' },
     { value: '#ccccff', label: 'Синий' },
     { value: '#ffffcc', label: 'Жёлтый' },
-    { value: '#ffccff', label: 'Фиолетовый' },
+    { value: '#ffccff', label: 'Розовый' },
+    { value: '#ccffff', label: 'Голубой' },
+    { value: '#ffcc99', label: 'Оранжевый' },
+    { value: '#99ccff', label: 'Светло‑синий' },
+    { value: '#ccffcc99', label: 'Лаймовый' },
+    { value: '#ff99cc', label: 'Малиновый' },
+    { value: '#99ffcc', label: 'Бирюзовый' },
+    { value: '#ffff99', label: 'Лимонный' },
   ];
 
   selectedColor: string = '#ffffcc';

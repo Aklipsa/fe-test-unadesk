@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { StorageService } from '../../../core/services/storage.service';
 import { Article } from '../models/article.model';
 import { Annotation } from '../models/annotation.model';
@@ -76,9 +76,22 @@ export class ArticleService {
     }
   }
 
-  deleteArticle(id: string): void {
-    this.articles = this.articles.filter((article) => article.id !== id);
+  deleteArticle(articleId: string): Observable<void> {
+    const index = this.articles.findIndex(article => article.id === articleId);
+
+    if (index === -1) {
+      console.warn(`Статья с ID ${articleId} не найдена`);
+      return of(undefined); // Возвращаем Observable с undefined, если статья не найдена
+    }
+
+    // Удаляем статью из массива
+    this.articles.splice(index, 1);
+
+    // Сохраняем обновлённый массив в хранилище
     this.saveArticles();
+
+    console.log(`Статья с ID ${articleId} успешно удалена`);
+    return of(undefined);
   }
 
   addAnnotation(articleId: string, annotation: Omit<Annotation, 'id'>): void {

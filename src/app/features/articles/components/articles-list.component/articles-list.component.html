@@ -1,7 +1,6 @@
 <div class="articles-container">
-  <h2>Новости</h2>
-  <button class="btn btn-primary" (click)="onCreateNew()">Создать статью +</button>
-
+  <h2>Новостной портал компании</h2>
+  <button class="btn btn-primary" (click)="onCreateNew()">Создать +</button>
   <div class="articles-grid">
     <div class="article-card" [style.border-color]="article.color" *ngFor="let article of articles">
       <h3 class="article-title" (click)="onViewArticle(article.id)">{{ article.title }}</h3>
@@ -9,7 +8,10 @@
         {{ article.createdAt | date: 'dd.MM.yyyy HH:mm' }}
       </p>
       <div class="article-preview">{{ article.content | slice: 0 : 150 }}...</div>
-      <button class="btn btn-outline" (click)="onViewArticle(article.id)">Читать</button>
+      <div class="article-actions">
+        <button class="btn btn-outline" (click)="onViewArticle(article.id)">Открыть</button>
+        <button class="btn btn-delete" (click)="onDeleteArticle(article.id)">Удалить</button>
+      </div>
     </div>
   </div>
 </div>

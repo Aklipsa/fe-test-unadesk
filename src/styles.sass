@@ -11,28 +11,7 @@ $transition-duration: 0.3s
 
 body
     font-family: 'Arial', sans-serif
-    color: #333
-    line-height: 1.6
-    background-color: #fff
-
-.page
-    padding: 20px 40px
-    min-height: calc(100vh - 70px)
-    margin-top: 70px
-
-$primary-color: #4285f4
-$secondary-color: #34a853
-$error-color: #ea4335
-$gray-light: #fff
-$gray-medium: #ccc
-$font-size-base: 16px
-$line-height: 1
-$border-radius: 4px
-$transition-duration: 0.3s
-
-body
-    font-family: 'Arial', sans-serif
-    color: #333
+    color: #3d3d3d
     line-height: 1.6
     background-color: #f6f9ff
 
@@ -41,7 +20,7 @@ body
     min-height: calc(100vh - 70px)
     margin-top: 70px
 
-button
+.btn
     background-color: transparent
     color: #1bdb21
     border: 1px solid #85ee89
@@ -60,6 +39,31 @@ button
     &:active
         box-shadow: none
 
+    &-primary
+        background-color: #007bff
+        border: none
+        color: white
+
+        &:hover:not(:disabled)
+            background-color: #1bdb21
+            transition: all 0.3s
+            box-shadow: 0px 5px 10px 0px rgba(80, 255, 123, 0.25)
+
+        &:disabled
+            background-color: #6c757d
+            cursor: not-allowed
+
+    &-outline
+        background-color: transparent
+        border: 1px solid #007bff
+        color: #007bff
+
+        &:hover
+            border-color: #1bdb21
+            color: #1bdb21
+            transition: all 0.3s
+            box-shadow: 0px 5px 10px 0px rgba(80, 255, 123, 0.15)
+
 input, select, textarea
     width: 90%
     padding: 0.5rem 0.75rem
@@ -74,6 +78,7 @@ input, select, textarea
 
     &:hover
         border-color: #0d6efd
+        box-shadow: 0px 5px 10px 0px rgba(80, 255, 123, 0.15)
 
     &:focus
         border-color: $primary-color
