@@ -1,4 +1,11 @@
-import { Component, OnInit, ElementRef, ViewChild, AfterViewChecked, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  ElementRef,
+  ViewChild,
+  AfterViewChecked,
+  ViewEncapsulation,
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Article } from '../../models/article.model';
 import { ArticleService } from '../../services/article.service';
@@ -9,7 +16,7 @@ import { Annotation } from '../../models/annotation.model';
   templateUrl: './article-detail.component.html',
   styleUrls: ['./article-detail.component.sass'],
   standalone: false,
-  encapsulation: ViewEncapsulation.None // отключаем инкапсуляцию
+  encapsulation: ViewEncapsulation.None, // отключаем инкапсуляцию
 })
 export class ArticleDetailComponent implements OnInit, AfterViewChecked {
   @ViewChild('contentContainer', { static: false }) contentContainer!: ElementRef<HTMLElement>;
@@ -33,7 +40,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
   }
 
   ngAfterViewChecked(): void {
-     // Перерисовываем аннотации после любых изменений DOM
+    // Перерисовываем аннотации после любых изменений DOM
     if (this.article && this.contentContainer) {
       this.renderAnnotations();
     }
@@ -56,7 +63,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
           class="highlighted-annotation"
           data-annotation-id="${annotation.id}"
           data-annotation-text="${annotation.text}"
-          style="background-color: ${annotation.color}; position: relative;"
+          style="background-color: ${annotation.color}; position: relative; padding: 2px 5px; border-radius: 4px;"
         >`;
         const endTag = '</span>';
 
@@ -115,6 +122,12 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
         console.warn('Некорректные индексы или пустой текст аннотации:', start, end, text);
       }
     }
+  }
+
+  onDeleteAnnotations() {
+    this.articleService.deleteAnnotationsByArticleId(this.article!.id);
+    setTimeout(() => this.renderAnnotations(), 0);
+    this.selectedRange = null;
   }
 
   editArticle(): void {

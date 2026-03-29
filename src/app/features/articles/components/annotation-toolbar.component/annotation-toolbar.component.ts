@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, SecurityContext } from '@angular/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-annotation-toolbar',

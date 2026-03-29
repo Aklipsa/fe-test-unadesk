@@ -76,6 +76,15 @@ export class ArticleService {
     }
   }
 
+  deleteAnnotationsByArticleId(id: string): void {
+    const article = this.getArticleById(id);
+    if (article) {
+      article.annotations = [],
+      article.updatedAt = new Date();
+      this.saveArticles();
+    }
+  }
+
   deleteArticle(articleId: string): Observable<void> {
     const index = this.articles.findIndex(article => article.id === articleId);
 

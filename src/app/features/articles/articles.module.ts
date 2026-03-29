@@ -7,7 +7,6 @@ import { StorageService } from '../../core/services/storage.service';
 import { AnnotationToolbarComponent } from './components/annotation-toolbar.component/annotation-toolbar.component';
 import { ArticleDetailComponent } from './components/article-detail.component/article-detail.component';
 import { ArticleEditComponent } from './components/article-edit.component/article-edit.component';
-import { TooltipComponent } from './components/tooltip.component/tooltip.component';
 import { HighlightDirective } from './directives/highlight.directive';
 import { ArticleService } from './services/article.service';
 
@@ -17,7 +16,6 @@ import { ArticleService } from './services/article.service';
     ArticleDetailComponent,
     ArticleEditComponent,
     AnnotationToolbarComponent,
-    TooltipComponent,
     HighlightDirective
   ],
   imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterModule],
