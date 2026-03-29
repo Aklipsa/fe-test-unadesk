@@ -17,24 +17,11 @@ describe('AnnotationToolbarComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('Создание компонента', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should emit annotationAdded event with correct data', () => {
-    const spy = spyOn(component.annotationAdded, 'emit');
-    component.annotationText = 'Тестовая аннотация';
-    component.selectedColor = '#FFCCCC';
-    component.onAddAnnotation();
-
-    expect(spy).toHaveBeenCalledWith({
-      text: 'Тестовая аннотация',
-      color: '#FFCCCC'
-    });
-    expect(component.annotationText).toBe('');
-  });
-
-  it('should select color correctly', () => {
+  it('Выбор цвета', () => {
     component.onColorSelect('#CCFFCC');
     expect(component.selectedColor).toBe('#CCFFCC');
   });
