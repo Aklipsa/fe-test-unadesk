@@ -1,6 +1,6 @@
 <div class="articles-container">
-  <h2>Новостной портал компании</h2>
-  <button class="btn btn-primary" (click)="onCreateNew()">Создать +</button>
+  <h2>Информационной портал компании</h2>
+  <button class="btn btn-primary" (click)="onCreateNew()">Добавить +</button>
   <div class="articles-grid">
     <div class="article-card" [style.border-color]="article.color" *ngFor="let article of articles">
       <h3 class="article-title" (click)="onViewArticle(article.id)">{{ article.title }}</h3>

@@ -9,11 +9,11 @@ import { Component } from '@angular/core';
 export class NavbarComponent {
   public isMenuOpen = false;
 
-  public name = 'FE Test UnaDesk';
+  public name = 'Frontend Test UnaDesk';
 
   public menuItems = [
-    { label: 'Главная', route: 'main' },
-    { label: 'Статьи CRUD', route: 'articles' },
+    { label: 'Главная', route: 'home' },
+    { label: 'Статьи crud', route: 'articles' },
     { label: 'О программе', route: 'info' },
   ];
 

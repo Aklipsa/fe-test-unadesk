@@ -1,0 +1,125 @@
+// Переменные
+$primary-color: #2563eb
+$text-dark: #1f2937
+$text-medium: #6b7280
+$bg-light: #f8fafc
+$bg-card: #ffffff
+$border-radius: 12px
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)
+$spacing-md: 24px
+$spacing-lg: 20px
+$spacing-xl: 40px
+
+// Основные стили страницы
+.home-page
+    font-family: 'Arial', sans-serif
+    line-height: 1.6
+    color: $text-dark
+    margin-top: 70px
+
+.container
+    max-width: 1200px
+    margin: 0 auto
+    padding: 0 20px
+
+// Секция введения
+.intro-section
+    background:#f6f9ff 
+    color: #3d3d3d
+    padding: $spacing-xl 0
+
+.page-header
+    text-align: center
+    margin-bottom: $spacing-lg
+
+.title
+    font-size: 2.5rem
+    margin: 0 0 15px 0
+    font-weight: 700
+
+.subtitle
+    font-size: 1.2rem
+    opacity: 0.9
+    max-width: 600px
+    margin: 0 auto
+
+// Карточка с ТЗ
+.requirements-card
+    padding: $spacing-md
+
+.section-title
+    font-size: 1.8rem
+    margin: 0 0 $spacing-md 0
+    text-align: center
+    color: $primary-color
+    font-weight: 600
+
+// Сетка требований
+.requirements-grid
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))
+    gap: $spacing-md
+
+.requirement-item
+    padding: $spacing-md
+    background: linear-gradient(135deg, #fff 0%, #fcfdff 100%)
+    border-radius: $border-radius
+    transition: all 0.3s ease
+    border-left: 4px solid $primary-color
+
+    &:hover
+        box-shadow: 0px 5px 10px 0px rgba(80, 255, 123, 0.25)
+        border-left: 4px solid #0ff41b 
+
+.requirement-title
+    margin: 0 0 8px 0
+    font-size: 1.3rem
+    color: $text-dark
+    font-weight: 600
+
+.requirement-desc
+    margin: 0
+    color: $text-medium
+    line-height: 1.5
+
+// Секция действий
+.actions-section
+    background: $bg-light
+
+.action-buttons
+    display: flex
+    justify-content: center
+    align-items: center
+    gap: $spacing-md
+    flex-wrap: wrap
+
+.btn
+    background-color: $primary-color
+    color: white
+    border: none
+    padding: 12px 24px
+    font-size: 1rem
+    border-radius: $border-radius
+    cursor: pointer
+    transition: all 0.3s ease
+    text-decoration: none
+    display: inline-block
+    text-align: center
+
+// Адаптивность
+@media (max-width: 768px)
+    .intro-section
+        padding: $spacing-lg 0
+
+    .title
+        font-size: 2rem
+
+    .requirements-grid
+        grid-template-columns: 1fr
+
+    .action-buttons
+        flex-direction: column
+        align-items: stretch
+
+    .btn
+        width: 100%

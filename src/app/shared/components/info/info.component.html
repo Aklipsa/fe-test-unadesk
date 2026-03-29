@@ -1,0 +1,62 @@
+<div class="info-page">
+  <header class="page-header">
+    <h2>О программе</h2>
+  </header>
+
+  <section class="program-info">
+    <h3>{{ programName }}</h3>
+    <p>{{ programDescription }}</p>
+
+    <div class="features">
+      <h3>Основные возможности:</h3>
+      <ul>
+        <li>Работа с новостями (статьями) создание, просмотр, редактирование, удаление.</li>
+        <li>Выделение текста (12 цветов), добавление аннотаций к новостям.</li>
+        <li>Приятный интерйефс для пользователя./li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="developer-info">
+    <h2>Об разработчике</h2>
+    <div class="developer-card">
+      <div class="developer-avatar">
+        <span class="initials">{{ developer.initials }}</span>
+      </div>
+      <div class="developer-details">
+        <h3>{{ developer.name }}</h3>
+        <p class="role">{{ developer.role }}</p>
+        <p>{{ developer.experience }}</p>
+
+        <div class="contacts">
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:{{ developer.email }}" class="contact-link">
+              {{ developer.email }}
+            </a>
+          </p>
+          <p>
+            <strong>GitHub:</strong>
+            <a
+              href="https://{{ developer.github }}"
+              class="contact-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ developer.github }}
+            </a>
+          </p>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" (click)="copyEmail()">Копировать email</button>
+          <button class="btn btn-outline" (click)="openGitHub()">Открыть GitHub</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <p>{{ copyrightText }}</p>
+  </footer>
+</div>

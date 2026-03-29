@@ -1,0 +1,154 @@
+// Переменные
+$primary-color: #2563eb
+$text-dark: #3d3d3d
+$text-medium: #3d3d3d
+$bg-light: #f8fafc
+$bg-card: #ffffff
+$border-radius: 12px
+$shadow-md: 0 2px 10px rgba(80, 127, 255, 0.2)
+$spacing-md: 24px
+$spacing-lg: 20px
+$spacing-xl: 40px
+
+// Основные стили страницы
+.info-page
+    font-family: 'Arial', sans-serif
+    line-height: 1.6
+    color: $text-dark
+    max-width: 800px
+    margin: 0 auto
+    padding: 70px
+
+.page-header
+    text-align: center
+    margin-top: $spacing-xl
+
+    & h2
+        font-size: 2rem
+        margin: 0
+        color: $primary-color
+
+// Секция информации о программе
+.program-info
+    margin-bottom: $spacing-xl
+
+    & h3
+        font-size: 1.6rem
+        margin-top: $spacing-md
+        margin-bottom: 5px
+        color: $text-dark
+
+    & p
+        font-size: 1.1rem
+        margin-top: 5px
+        color: $text-medium
+
+.features
+    background: $bg-card
+    padding: 34px 12px 24px 42px
+    border-radius: $border-radius
+    box-shadow: $shadow-md
+
+    & h3
+        margin-top: 0
+        color: $primary-color
+
+    & ul
+        list-style-type: disc
+        padding-left: $spacing-md
+
+    & li
+        margin-bottom: $spacing-md
+        color: $text-medium
+
+// Секция об разработчике
+.developer-info
+    margin-bottom: $spacing-xl
+
+    h2
+        font-size: 2rem
+        margin-bottom: 25px
+        text-align: center
+        color: $primary-color
+
+.developer-card
+    display: flex
+    align-items: flex-start
+    gap: $spacing-md
+    background: $bg-card
+    padding: 42px 12px 24px 42px
+    border-radius: $border-radius
+    box-shadow: $shadow-md
+
+.developer-avatar
+    width: 100px
+    height: 100px
+    border-radius: 50%
+    background: $primary-color
+    display: flex
+    align-items: center
+    justify-content: center
+
+    &:hover
+        background: #1bdb21
+        box-shadow: 0px 5px 10px 0px rgba(80, 255, 123, 0.25)
+
+.initials
+    color: white
+    font-size: 2rem
+    font-weight: bold
+
+.developer-details
+    flex: 1
+
+    & h3
+        margin: 0 0 12px 0
+        color: $text-dark
+
+.role
+    color: $primary-color
+    font-weight: 500
+    margin: 0 0 12px 0
+
+.contacts
+    margin-top: $spacing-md
+
+    & p
+        margin: $spacing-md 0
+        color: $text-medium
+
+// Футер
+.page-footer
+    text-align: center
+    padding: $spacing-md
+    color: $text-medium
+    border-top: 1px solid #e5e7eb
+
+// Адаптивность
+@media (max-width: 768px)
+    .info-page
+        padding: $spacing-md
+
+    .developer-card
+        flex-direction: column
+        text-align: center
+
+    .developer-avatar
+        margin: 0 auto
+
+// Стили для контактных ссылок
+.contact-link
+    color: $primary-color
+    text-decoration: none
+    transition: color 0.3s ease
+
+    &:hover
+        color: #1bdb21
+        text-decoration: underline
+
+// Стили для кнопок действий
+.action-buttons
+    display: flex
+    gap: $spacing-md
+    margin-top: $spacing-md
+    flex-wrap: wrap

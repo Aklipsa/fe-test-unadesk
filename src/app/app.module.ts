@@ -5,11 +5,13 @@ import { AppComponent } from "./app.component";
 import { NavbarComponent } from "./shared/components/navbar/navbar.component";
 import { ArticlesModule } from "./features/articles/articles.module";
 import { ArticlesRoutingModule } from "./features/articles/articles-routing.module";
+import { HomeComponent } from "./shared/components/home/home.component";
 
 
 @NgModule({
   declarations: [
     AppComponent,
+    HomeComponent,
     NavbarComponent,
   ],
   imports: [

@@ -1,0 +1,56 @@
+<div class="home-page">
+  <!-- Заголовок и ТЗ -->
+  <section class="intro-section">
+    <div class="container">
+      <header class="page-header">
+        <h2 class="title">Информационое приложение</h2>
+        <p class="subtitle">
+          Система для создания и редактирования новостей/статей с аннотациями и выделением текста
+        </p>
+      </header>
+
+      <div class="requirements-card">
+        <h2 class="section-title">Функциональность</h2>
+        <div class="requirements-grid">
+          <div class="requirement-item">
+            <h3 class="requirement-title">Создание статей</h3>
+            <p class="requirement-desc">CRUD для статей: Создание, редактирование, просмотр, удаление статьи из списока</p>
+          </div>
+          <div class="requirement-item">
+            <h3 class="requirement-title">Аннотирование текста</h3>
+            <p class="requirement-desc">
+              Возможность выделить произвольный фрагмент текста и назначить ему цвет и аннотацию (текстовое примечание).
+            </p>
+          </div>
+          <div class="requirement-item">
+            <h3 class="requirement-title">Без сторонних библиотек</h3>
+            <p class="requirement-desc">
+              Не использовать сторонние библиотеки для UI, аннотаций, хранения данных и всплывающих подсказок
+            </p>
+          </div>
+          <div class="requirement-item">
+            <h3 class="requirement-title">SPA on Angular 21</h3>
+            <p class="requirement-desc">TypeScript, RxJs, Html, Sass, Jasmine, Materil UI/UX, Grid/Flex контейнеры</p>
+          </div>
+          <div class="requirement-item">
+            <h3 class="requirement-title">Использование [directive]</h3>
+            <p class="requirement-desc">Выделения текста работает через директивный подход</p>
+          </div>
+          <div class="requirement-item">
+            <h3 class="requirement-title">Архитектура</h3>
+            <p class="requirement-desc">Адаптивность, Id на guid v4, сервисы для crud и localStorage, санитайзер ввода для анотаций, вынос в модуль</p>
+          </div>    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Действия пользователя -->
+  <section class="actions-section">
+    <div class="container">
+      <div class="action-buttons">
+        <button class="btn btn-primary" (click)=" goToList()">Перейти к списку новостей</button>
+      </div>
+    </div>
+  </section>
+</div>
