@@ -53,10 +53,7 @@ export class HighlightDirective {
     selection.removeAllRanges();
   }
 
-  private calculatePositionInOriginalText(
-    node: Node,
-    offset: number
-  ): number {
+  private calculatePositionInOriginalText(node: Node, offset: number): number {
     let pos = 0;
     let currentNode: Node | null = this.el.nativeElement.firstChild;
 

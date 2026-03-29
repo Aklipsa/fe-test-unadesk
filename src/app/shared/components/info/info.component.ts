@@ -4,21 +4,23 @@ import { Component } from '@angular/core';
   selector: 'app-info',
   templateUrl: './info.component.html',
   styleUrls: ['./info.component.sass'],
-  standalone: false
+  standalone: false,
 })
 export class InfoComponent {
   // Данные о программе
   programName = 'Информационное приложение';
-  programDescription = 'Мощное и удобное приложение для создания, редактирования и публикации новостных статей с поддержкой форматирования текста и аннотаций.';
+  programDescription =
+    'Мощное и удобное приложение для создания, редактирования и публикации новостных статей с поддержкой форматирования текста и аннотаций.';
 
   // Данные о разработчике
   developer = {
     name: 'Арсений Голубев',
     role: 'Frontend‑разработчик',
-    experience: 'Опыт разработки веб‑приложений более 4 лет. Специализируюсь на создании пользовательских интерфейсов с использованием Angular, React.',
+    experience:
+      'Опыт разработки веб‑приложений более 4 лет. Специализируюсь на создании пользовательских интерфейсов с использованием Angular, React.',
     email: 'ars.golubew2013@yandex.ru',
     github: 'github.com/aklipsa',
-    initials: 'АГ'
+    initials: 'АГ',
   };
 
   // Данные для футера
@@ -41,11 +43,12 @@ export class InfoComponent {
    * Метод для копирования email в буфер обмена
    */
   copyEmail(): void {
-    navigator.clipboard.writeText(this.developer.email)
+    navigator.clipboard
+      .writeText(this.developer.email)
       .then(() => {
         this.showNotification('Email скопирован в буфер обмена!');
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('Ошибка при копировании email:', err);
         this.showNotification('Не удалось скопировать email', true);
       });

@@ -12,9 +12,7 @@ export class HomeComponent {
   articles: Article[] = [];
   loading = false;
 
-  constructor(
-    private router: Router,
-  ) {}
+  constructor(private router: Router) {}
 
   goToList(): void {
     this.router.navigate(['/articles']);

@@ -37,8 +37,8 @@ export function generateRandomColor() {
   const variant = Math.floor(Math.random() * 3);
 
   // Функции для осветления и затемнения
-  const lighten = (value: number): number => Math.round(value + (255 - value) * 0.10);
-  const darken = (value: number): number => Math.round(value * 0.90);
+  const lighten = (value: number): number => Math.round(value + (255 - value) * 0.1);
+  const darken = (value: number): number => Math.round(value * 0.9);
 
   let finalR = r,
     finalG = g,

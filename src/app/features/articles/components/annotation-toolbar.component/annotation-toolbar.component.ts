@@ -47,7 +47,7 @@ export class AnnotationToolbarComponent {
     return sanitized || '';
   }
 
-  onAddAnnotation(): void {   
+  onAddAnnotation(): void {
     const cleanText = this.sanitizeInput(this.annotationText);
 
     if (cleanText.trim()) {
