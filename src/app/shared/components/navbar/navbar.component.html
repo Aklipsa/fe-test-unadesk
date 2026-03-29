@@ -1,7 +1,7 @@
 <nav class="navbar">
   <div class="navbar-container">
     <a class="navbar-logo" routerLink="/main">{{ name }}</a>
-    
+
     <button
       class="navbar-toggle"
       (click)="toggleMenu()"
@@ -14,7 +14,7 @@
     </button>
 
     <ul class="navbar-menu" [class.open]="isMenuOpen">
-      <li *ngFor="let item of menuItems" class="navbar-item"> 
+      <li *ngFor="let item of menuItems" class="navbar-item">
         <a [routerLink]="[item.route]" routerLinkActive="active" (click)="closeMenu()">
           {{ item.label }}
         </a>

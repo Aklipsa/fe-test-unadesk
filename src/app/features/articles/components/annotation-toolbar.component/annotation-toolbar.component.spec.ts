@@ -9,7 +9,7 @@ describe('AnnotationToolbarComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [AnnotationToolbarComponent],
-      imports: [FormsModule]
+      imports: [FormsModule],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AnnotationToolbarComponent);
