@@ -10,7 +10,11 @@ import { DomSanitizer } from '@angular/platform-browser';
 export class AnnotationToolbarComponent {
   @Input() articleId: string = ''; // Обязательно объявите @Input
   @Input() selectedText: string = '';
+  @Input() showToolbar: boolean = false;
+
   @Output() annotationAdded = new EventEmitter<{ color: string; text: string }>();
+  @Output() toolbarClosed = new EventEmitter<void>();
+
   colors = [
     { value: '#ffcccc', label: 'Красный' },
     { value: '#ccffcc', label: 'Зелёный' },
@@ -57,5 +61,14 @@ export class AnnotationToolbarComponent {
       });
       this.annotationText = '';
     }
+  }
+
+  closeToolbar(): void {
+    const selection = window.getSelection();
+    if (selection) {
+      selection.removeAllRanges();
+    }
+    this.annotationText = '';
+    this.toolbarClosed.emit();
   }
 }

@@ -18,6 +18,8 @@
     *ngIf="selectedRange && selectedRange.text.length > 0"
     [articleId]="article.id"
     [selectedText]="selectedRange.text"
+    [showToolbar]="!!selectedRange"
+    (toolbarClosed)="onToolbarClosed()"
     (annotationAdded)="onAnnotationAdded($event)"
   ></app-annotation-toolbar>
 

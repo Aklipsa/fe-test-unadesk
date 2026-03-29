@@ -3,8 +3,8 @@ import { Routes, RouterModule } from '@angular/router';
 import { ArticlesListComponent } from './features/articles/components/articles-list.component/articles-list.component';
 import { ArticleEditComponent } from './features/articles/components/article-edit.component/article-edit.component';
 import { ArticleDetailComponent } from './features/articles/components/article-detail.component/article-detail.component';
-import { HomeComponent } from './shared/components/home/home.component';
-import { InfoComponent } from './shared/components/info/info.component';
+import { HomeComponent } from './pages/home/home.component';
+import { InfoComponent } from './pages/info/info.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/articles', pathMatch: 'full' },

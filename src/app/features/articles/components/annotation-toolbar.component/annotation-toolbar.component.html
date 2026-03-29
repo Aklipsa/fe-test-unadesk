@@ -1,4 +1,4 @@
-<div class="annotation-toolbar">
+<div class="annotation-toolbar" *ngIf="showToolbar">
   <div class="toolbar-content">
     <span class="selected-text">{{ selectedText }}</span>
 
@@ -20,8 +20,16 @@
       rows="2"
     ></textarea>
 
-    <button class="btn btn-outline" (click)="onAddAnnotation()" [disabled]="!annotationText.trim()">
+    <button class="btn btn-primary" (click)="onAddAnnotation()" [disabled]="!annotationText.trim()">
       Добавить аннотацию
+    </button>
+    <!-- Кнопка отмены выделения -->
+    <button
+      class="btn btn-outline"
+      (click)="closeToolbar()"
+      title="Отменить"
+    >
+      Отменить
     </button>
   </div>
 </div>

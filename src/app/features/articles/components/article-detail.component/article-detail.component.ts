@@ -130,6 +130,20 @@ export class ArticleDetailComponent implements OnInit, AfterViewChecked {
     this.selectedRange = null;
   }
 
+  onToolbarClosed(): void {
+    this.selectedRange = null;
+    const selection = window.getSelection();
+    if (selection) {
+      selection.removeAllRanges(); // Убираем визуальное выделение
+    }
+    console.log('Панель аннотаций закрыта, выделение очищено');
+  }
+
+  // Новый метод для обработки отмены выделения извне
+  clearSelection(): void {
+    this.onToolbarClosed();
+  }
+
   editArticle(): void {
     this.router.navigate(['/articles', this.article?.id, 'edit']);
   }

@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import { Article } from '../../../features/articles/models/article.model';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { Article } from '../../features/articles/models/article.model';
 
 @Component({
   selector: 'app-home',
