@@ -13,7 +13,7 @@ export class NavbarComponent {
 
   public menuItems = [
     { label: 'Главная', route: 'home' },
-    { label: 'Статьи crud', route: 'articles' },
+    { label: 'Новостная лента', route: 'articles' },
     { label: 'О программе', route: 'info' },
   ];
 
