@@ -4,6 +4,7 @@ import { StorageService } from '../../../core/services/storage.service';
 import { Article } from '../models/article.model';
 import { Annotation } from '../models/annotation.model';
 import { generateRandomColor, generateSecureUUID } from '../../../shared/utils/helper.utils';
+import { MockData } from '../mock/mock.data';
 
 @Injectable({
   providedIn: 'root',
@@ -23,17 +24,7 @@ export class ArticleService {
       this.articles = saved;
     } else {
       // Инициализация тестовыми данными
-      this.articles = [
-        {
-          id: generateSecureUUID(),
-          title: 'Первая новость',
-          color: generateRandomColor(),
-          content: 'Это содержание первой новости с возможностью аннотирования.',
-          createdAt: new Date(),
-          updatedAt: new Date(),
-          annotations: [],
-        },
-      ];
+      this.articles = MockData;
       this.saveArticles();
     }
     this.articlesSubject.next([...this.articles]);
